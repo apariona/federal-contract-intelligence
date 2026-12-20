@@ -1,0 +1,13 @@
+.venv/
+node_modules/
+web/dist/
+data/raw/
+data/extract.json
+data/fetch.log
+__pycache__/
+*.duckdb.wal
+*.duckdb
+data/bulk/
+data/extract_v0.1.json
+data/*.log
+.pytest_cache/

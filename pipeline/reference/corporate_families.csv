@@ -1,0 +1,30 @@
+rule_id,action,match_field,pattern,family_id,family_name,from_fy,to_fy,source,note
+R001,assign,recipient_name,^NORTHROP GRUMMAN,NORTHROP,Northrop Grumman Corporation,,,"Northrop Grumman Corp. FY2025 10-K, Exhibit 21 (subsidiaries)","SAM lists the holding entity 'Titan II Inc.' as ultimate parent and splits the company across three parent UEIs"
+R010,assign,recipient_name,^(L3HARRIS|L-3 |L3 TECHNOLOGIES|HARRIS CORPORATION|HARRIS GLOBAL),L3HARRIS,L3Harris Technologies,2019,,"L3 Technologies / Harris Corp. merger, closed 2019-06-29 (L3Harris press release)","Before FY2019 the predecessors were separate; FY2019 is the closing year"
+R011,assign,recipient_name,^AEROJET ROCKETDYNE,L3HARRIS,L3Harris Technologies,2023,,"L3Harris acquisition of Aerojet Rocketdyne, closed 2023-07-28 (L3Harris press release)",
+R012,assign,recipient_name,^AEROJET ROCKETDYNE,AEROJET,Aerojet Rocketdyne Holdings,,2022,"Aerojet Rocketdyne Holdings, independent public company until 2023-07-28",As-owned basis only
+R020,assign,recipient_name,^(RAYTHEON|ROCKWELL COLLINS|COLLINS AEROSPACE|COLLINS ENGINE|PRATT (&|AND) WHITNEY|GOODRICH),RTX,RTX Corporation,2020,,"Raytheon Co. / United Technologies merger, closed 2020-04-03 (RTX press release)","Joint ventures (names containing JV, JOINT VENTURE or '/') are excluded and keep their SAM mapping"
+R021,assign,recipient_name,^RAYTHEON,RAYTHEON-CO,Raytheon Company,,2019,Raytheon Company before the 2020-04-03 merger,As-owned basis only
+R022,assign,recipient_name,^(ROCKWELL COLLINS|COLLINS AEROSPACE|COLLINS ENGINE|PRATT (&|AND) WHITNEY|GOODRICH),UTC,United Technologies Corporation,,2019,United Technologies Corp. before the 2020-04-03 merger,As-owned basis only
+R030,assign,recipient_name,^(PERATON|PERSPECTA),PERATON,Peraton,,,"Peraton (Veritas Capital portfolio company); acquired Perspecta 2021-05-06","Perspecta history cannot be separated: legacy Perspecta entities were renamed Peraton"
+R031,assign,recipient_name,^GUIDEHOUSE,GUIDEHOUSE,Guidehouse,,,"Former PwC Public Sector, sold to Veritas Capital 2018; to Bain Capital 2024","SAM still maps part of Guidehouse to PricewaterhouseCoopers"
+R040,assign,recipient_name,^AMENTUM,AMENTUM,Amentum Holdings,2020,,"Amentum spun off from AECOM Management Services 2020-01-31; merged with Jacobs CMS 2024-09-27","SAM maps Amentum entities to Jacobs and AECOM"
+R041,assign,recipient_name,^AMENTUM,AECOM,AECOM,,2019,AECOM Management Services before the 2020-01-31 divestiture,As-owned basis only
+R050,assign,recipient_name,^(V2X|VECTRUS|VERTEX AEROSPACE|VERTEX MODERNIZATION),V2X,V2X Inc.,2022,,"Vectrus / Vertex merger forming V2X, closed 2022-07-05 (V2X press release)",
+R051,assign,recipient_name,^VECTRUS,VECTRUS,Vectrus Inc.,,2021,Vectrus Inc. before the 2022-07-05 merger,As-owned basis only
+R052,assign,recipient_name,^VERTEX (AEROSPACE|MODERNIZATION),VERTEX,Vertex Aerospace,,2021,Vertex Aerospace before the 2022-07-05 merger,As-owned basis only
+R060,assign,recipient_name,^(GE PRECISION HEALTHCARE|GE MEDICAL SYSTEMS|GE HEALTHCARE|DATEX-OHMEDA),GEHC,GE HealthCare Technologies,2023,,"GE HealthCare spin-off from General Electric, completed 2023-01-04",
+R061,assign,recipient_name,^(GE PRECISION HEALTHCARE|GE MEDICAL SYSTEMS|GE HEALTHCARE|DATEX-OHMEDA),GE,General Electric Company,,2022,General Electric before the GE HealthCare spin-off,As-owned basis only
+R062,assign,recipient_name,^(GE RENEWABLE|GE VERNOVA|GE GRID|GE POWER),GEV,GE Vernova,2024,,"GE Vernova spin-off from General Electric, completed 2024-04-02",
+R063,assign,recipient_name,^(GE RENEWABLE|GE VERNOVA|GE GRID|GE POWER),GE,General Electric Company,,2023,General Electric before the GE Vernova spin-off,As-owned basis only
+R070,assign,recipient_name,^AUSTAL USA,AUSTAL,Austal Limited,,,"Austal USA is a wholly owned subsidiary of Austal Ltd (ASX: ASB)","SAM lists Computershare Limited (a share registrar) as parent"
+R080,dissolve_parent,parent_name,^ITT CORP,,,,,"ITT spun off its defense business (Exelis) in 2011; Exelis was acquired by Harris in 2015","Stale SAM parent; its children resolve through other rules or stand alone"
+R081,dissolve_parent,parent_name,^VERITAS MANAGER HOLDINGS,,,,,Policy D-2: private-equity sponsors are not treated as corporate parents,Portfolio companies (Peraton; Guidehouse until 2024) are separate contractors
+R082,dissolve_parent,parent_name,^MACANDREWS & FORBES,,,,,"AM General sold to KPS Capital Partners in 2020; holding-company parent is stale","AM General stands alone"
+R083,dissolve_parent,parent_name,^DANAHER,,,,,No current Danaher ownership of L3 Technologies entities,Stale SAM parent
+R042,assign,recipient_name,^PAE ,AMENTUM,Amentum Holdings,2022,,"Amentum acquisition of PAE Inc., closed 2022-02-15 (Amentum press release)",Confirmed by transaction-time parent names in the NASA FY2025 archive
+R043,assign,recipient_name,^PAE ,PAE,PAE Inc.,,2021,PAE Inc. (public company) before the 2022-02-15 acquisition,As-owned basis only
+R090,assign,recipient_name,^CACI ,CACI,CACI International Inc.,,,"CACI International Inc. FY2025 10-K, Exhibit 21 (subsidiaries)",Transaction-time parent names list CACI International; SAM lists subsidiaries as stand-alone
+R091,assign,recipient_name,^KPMG LLP,KPMG,KPMG LLP,,,KPMG LLP (US member firm),SAM lists 'KPMG Tax and Advisory Limited' as parent
+R100,assign,parent_name,^CONTINENTAL MARITIME OF SAN DIEGO,HII,Huntington Ingalls Industries,,,"Huntington Ingalls Industries FY2025 10-K, Exhibit 21: Continental Maritime of San Diego is an HII subsidiary","SAM names a small subsidiary as ultimate parent for every HII entity (Newport News, Ingalls, Mission Technologies)"
+R002,assign,parent_name,^NORTHROP GRUMMAN,NORTHROP,Northrop Grumman Corporation,,,"Northrop Grumman 8-K, June 6 2018: completed acquisition of Orbital ATK (renamed Northrop Grumman Innovation Systems)","Orbital ATK units (Alliant Techsystems, ATK Launch Systems) report the NGIS intermediate parent in SAM"

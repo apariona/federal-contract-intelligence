@@ -1,0 +1,10 @@
+requests
+pandas
+numpy
+duckdb
+networkx
+scipy
+fastapi
+uvicorn[standard]
+pytest
+httpx
